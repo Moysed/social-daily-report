@@ -4,7 +4,7 @@ date: '2026-12-30'
 topic: web-frontend
 lang: th
 pair: web-frontend.en.md
-generated_at: '2026-12-30T03:15:57+00:00'
+generated_at: '2026-12-30T15:14:48+00:00'
 generator: social-daily-report v0.1
 model: claude-opus-4-7
 platforms:
@@ -12,103 +12,91 @@ platforms:
 - lobsters
 regions:
 - global
-post_count: 34
-salience: 0.22
-sentiment: neutral
+post_count: 32
+salience: 0.25
+sentiment: mixed
 confidence: 0.5
 tags:
 - webassembly
-- web-fonts
-- e-learning
 - linux-security
-- secrets-management
-- data-visualization
+- web-hosting
+- browsers
+- search
 translated_by: claude-sonnet-4-6
 ---
 
 # Web & Frontend — 2026-12-30
 
 ## TL;DR
-- จาก 34 รายการวันนี้ ไม่มีรายการไหนเป็น release ของ React, Astro, Svelte, Vue, browser API หรือ build tool ข่าว frontend หลักจึงเบาบาง
-- สัญญาณฝั่ง web platform ที่ชัดสุดคือ WebAssembly: Show HN ที่ port Windows 3.1 ซึ่งระบุว่าไม่ใช้ emulator หรือ VM นอกจาก WASM runtime (94 points, 45 comments) [20] และ editor Lite XL ที่ compile เป็น playground บน browser (11 points บน Lobsters) [30]
-- TexFont นำเสนอตัวเองเป็น font ที่ typeset LaTeX ได้ (68 points, 11 comments) [24] เป็นรายการที่เกี่ยวข้องกับหน้า e-learning ที่แสดงสูตรคณิตศาสตร์มากที่สุด
-- มีการเปิดเผยช่องโหว่ Linux สองรายการที่กระทบทุกคนที่ self-host web product: bug ใน glibc อายุ 26 ปีที่ให้สิทธิ์ root โดยไม่ต้องใช้ password (806 points) [2] และ ConfusedTCP ซึ่งทำให้ kernel memory เสียหายจากระยะไกลบน default configuration (168 points) [11]
-- โพสต์ใน 1Password community ระบุว่าการ authorize CLI ครอบคลุมทั้ง account ไม่ใช่เฉพาะ environment, vault หรือ item ที่ร้องขอ [31] เรื่องนี้สำคัญหากอ่าน deploy secret ผ่าน CLI ดังกล่าว
+- วันนี้ข่าว web และ frontend เบาบาง: ใน 32 รายการไม่มีเรื่อง release ของ React, Astro, Svelte หรือ Vue, การเปลี่ยนแปลง browser API หรืออัปเดต build tool เลย
+- กลุ่มเดียวที่ตรงหัวข้อคือ WebAssembly: Windows 3.1 ที่ port โดยผู้พัฒนาระบุว่าไม่ใช้ emulator หรือ VM ใดนอกจาก Wasm runtime (238 points) [15], paper เรื่อง Wasm compiler ที่เร็วและผ่าน formal verification (136 points) [20] และ Lite XL editor ที่รันบน playground ในเบราว์เซอร์ [27]
+- ช่องโหว่ Linux สองรายการที่เปิดเผยออกมาเกี่ยวข้องกับทุกคนที่ self-host web product: bug ใน glibc อายุ 26 ปีที่ให้สิทธิ์ root โดยไม่ต้องใช้รหัสผ่าน [2] และ ConfusedTCP ซึ่งเป็น remote kernel memory corruption ที่มีรายงานว่าเกิดบน default configuration [11]
+- บทความที่เสนอว่านวัตกรรม software ระลอกถัดไปจะมาจากการตัด layer ออกได้ 353 points และ 227 comments [9] เป็นความเห็น ไม่ใช่การเปลี่ยนแปลงของ product
+- เจ้าของเว็บไซต์รายหนึ่งรายงานว่า Google AI Overview ส่งผู้ใช้ไปยัง URL ของ Baidu แต่มีเพียงโพสต์เดียวที่ engagement ต่ำ (score 4) [31]
 
-## What happened
-เนื้อหาเกี่ยวกับเว็บโดยตรงมีเพียงโปรเจกต์ขนาดเล็กและเอกสารอ้างอิง มีการ port Windows 3.1 ไป WebAssembly [20] และ Lite XL เผยแพร่ WebAssembly playground [30] TexFont ออกมาในฐานะ font ที่ typeset LaTeX ได้ [24] เว็บแผนที่ข้อมูลสดสองแห่งได้รับความสนใจ: โครงข่ายไฟฟ้าของยุโรป (610 points, 249 comments) [3] และ Melbourne แบบ 3D ที่แสดง tram รถไฟ และรถบัสเคลื่อนที่จริง (89 points, 37 comments) [21] โพสต์ย่อยอื่นมี HTML cheat sheet [28] เครื่องมือทดสอบ font ที่สร้างด้วย Elixir [25] และ deploy config สำหรับ sourcehut pages [33]
+## เกิดอะไรขึ้น
+มีข่าว WebAssembly สามรายการ นักพัฒนาคนหนึ่งเผยแพร่ Windows 3.1 ที่ port ไปยัง WebAssembly โดยระบุว่าไม่มี emulator หรือ VM อื่นนอกจาก Wasm VM [15] paper บน arXiv นำเสนอ Wasm compiler ที่ระบุว่าเร็ว ผ่าน formal verification และเชื่อถือได้ [20] ส่วน text editor Lite XL เปิดให้ลองใช้เป็น WebAssembly playground [27] ข่าวเว็บรายการย่อยได้แก่ Anansi เบราว์เซอร์ที่ขยายความสามารถและ hack ด้วย Lisp ได้ [24], HTML cheat sheet [26] และ deployhut ซึ่งรวม deploy config สำหรับ sourcehut pages [30]
 
-รายการคะแนนสูงสุดอยู่นอกขอบเขต frontend Google เปิดเผยการลักลอบนำข้อมูลออกจาก testing environment ซึ่ง URL ของ Guardian ที่ลิงก์ไว้ระบุว่าเป็น code ที่ถูกขโมยและเกี่ยวข้องกับ Gemini [1] นักวิจัยเผยแพร่ช่องโหว่ local privilege escalation ใน glibc [2] และปัญหา remote kernel memory corruption ใน Linux [11] สรุปนี้อิงจากหัวข้อและข้อความคัดสั้น ๆ ไม่ใช่บทความฉบับเต็ม จึงยังไม่ยืนยันรายละเอียดทางเทคนิค version ที่ได้รับผลกระทบ และสถานะ patch
+รายการที่ engagement สูงสุดส่วนใหญ่อยู่นอกหัวข้อนี้ ที่เกี่ยวกับ web operations คือ glibc local privilege escalation (1261 points) [2] และโพสต์ใน oss-security เรื่อง remote Linux kernel memory corruption บน default configuration [11] สรุปฉบับนี้อ้างอิงจากหัวข้อและข้อความตัดตอนสั้น ๆ ไม่ใช่บทความเต็ม จึงยังไม่ยืนยันเวอร์ชันที่ได้รับผลกระทบ สถานะ patch และตัวเลข benchmark
 
-## Why it matters (reasoning)
-สองรายการด้าน WebAssembly แสดงการนำ native software ที่มีอยู่เดิมมาสู่ browser ได้แก่ การ port ระบบปฏิบัติการ [20] และ desktop editor [30] เรื่องนี้เกี่ยวข้องกับ studio ที่ส่งมอบทั้งงาน Unity และเว็บ แต่ทั้งสองยังเป็น demo ข้อความคัดไม่ได้ระบุขนาดที่ต้องโหลด การใช้ memory หรือ performance บนมือถือ ซึ่งเป็นตัวเลขที่ตัดสินว่าแนวทางนี้เหมาะกับงานลูกค้าหรือไม่
+## ทำไมจึงสำคัญ (การวิเคราะห์)
+ข่าว Wasm ชี้ไปทางเดียวกัน: native software ที่มีอยู่แล้วนำขึ้นเบราว์เซอร์ด้วยการ port ได้ ไม่ได้มีแค่ทาง emulation [15][27] เรื่องนี้เกี่ยวข้องกับสตูดิโอที่ส่งมอบ interactive content บนเว็บ แต่ทั้งสองรายการเป็นโปรเจกต์งานอดิเรกและ playground ไม่ใช่หลักฐานว่าพร้อมใช้ใน production หรือทำงานบนมือถือได้ดี ส่วน verified compiler ตอบโจทย์อีกเรื่อง คือ compiler เองเชื่อถือได้หรือไม่เมื่อรัน module ที่ไม่น่าไว้วางใจ [20] ผลต่องานเว็บทั่วไปขึ้นกับว่ามี runtime นำไปใช้หรือไม่ ซึ่งข้อมูลที่มีไม่ได้แสดง
 
-TexFont [24] ชี้ว่าการจัด layout สูตรคณิตศาสตร์อาจย้ายเข้าไปอยู่ในตัว font ได้ หากทำงานได้ตามที่อธิบาย หน้าเว็บอาจใช้ rendering code ฝั่ง client น้อยลง ข้อความคัดไม่ได้กล่าวถึงความครอบคลุมของ LaTeX, accessibility หรือพฤติกรรมการ copy-and-paste ซึ่งล้วนสำคัญกับผลิตภัณฑ์ด้านการศึกษา
+ช่องโหว่ Linux มีน้ำหนักด้าน operations ที่เร่งด่วนกว่า bug แบบ local root [2] โดยทั่วไปผู้โจมตีต้องรันโค้ดบนเครื่องได้ก่อน จึงทำให้ความเสียหายจาก web app ที่ถูกเจาะหรือ shared build runner รุนแรงขึ้น ส่วนช่องโหว่ remote kernel บน default configuration [11] อาจร้ายแรงกว่าเพราะอาจไม่ต้องผ่านขั้นแรกนั้น แม้ข้อความตัดตอนไม่ได้ระบุเงื่อนไขที่แน่ชัด บทความเรื่อง layer [9] สะท้อนว่านักพัฒนาสนใจ stack ที่เรียบง่ายขึ้น แต่ยังไม่เป็นเหตุผลให้เปลี่ยน stack
 
-รายการด้าน security มีผลต่อการปฏิบัติงานเร่งด่วนที่สุด bug local root [2] ร้ายแรงที่สุดในจุดที่ผู้โจมตีรัน code ได้อยู่แล้ว เช่น shared host, CI runner หรือ web app ที่ถูกเจาะ ส่วนปัญหา remote kernel บน default configuration [11] อาจแย่กว่า เพราะอาจไม่ต้องมีจุดเข้าถึงแรกนั้น รายงานเรื่อง 1Password [31] ชี้ถึงปัญหาที่เกี่ยวข้องกัน: การให้สิทธิ์ credential แบบกว้างบนเครื่อง developer ทำให้ความเสียหายจากการกด approve ผิดครั้งเดียวรุนแรงขึ้น
+## ความเป็นไปได้
+น่าจะเกิด: Linux distribution ต่าง ๆ จะปล่อยหรือได้ปล่อย fix สำหรับปัญหา glibc และ kernel แล้ว เมื่อดูจากการเปิดเผยต่อสาธารณะและความสนใจที่ทั้งสองเรื่องได้รับ [2][11] ควรยืนยันเป็นราย distribution เป็นไปได้: software รุ่นเก่าและ desktop software จะออกมาเป็น Wasm port บนเบราว์เซอร์มากขึ้น เพราะวันนี้มีสองตัวอย่างแยกกัน [15][27] ไม่น่าเกิดในระยะใกล้: verified Wasm compiler จะเปลี่ยนวิธี build หรือส่งมอบงานของทีมเว็บทั่วไป เพราะยังเป็น research paper ที่ข้อมูลไม่แสดงว่ามีใครนำไปใช้ [20] ยังไม่ชัด: พฤติกรรมของ AI Overview กับ URL ของ Baidu เกิดเป็นวงกว้างหรือไม่ เพราะมีรายงานเดียว [31]
 
-## Possibility
-Likely: จะมี native application ออกมาเป็น demo แบบ WebAssembly บน browser มากขึ้น เพราะวันนี้มีโปรเจกต์ที่ไม่เกี่ยวข้องกันโผล่มาสองรายการ [20][30] Plausible: การ render สูตรคณิตศาสตร์ด้วย font จะเป็นตัวเลือกเบา ๆ สำหรับสูตรแบบ static หรือสูตรง่าย ๆ หากความครอบคลุมของ TexFont ผ่านการทดสอบ [24] Unlikely ในระยะใกล้: TexFont จะเข้ามาแทน math renderer ที่ใช้กันแพร่หลายใน production เพราะหลักฐานวันนี้คือโปรเจกต์ระยะเริ่มต้นหนึ่งรายการที่มี 11 comments [24] Plausible: ข้อเสนอที่ว่าความก้าวหน้าของ software จะมาจากการตัด layer ออก [14] จะกระตุ้นความสนใจใน web stack ที่เรียบง่ายขึ้น แต่เป็นเพียงบทความแสดงความเห็นชิ้นเดียว ไม่ใช่หลักฐานว่ามีการนำไปใช้จริง
+## การนำไปใช้ในองค์กร — NDF DEV
+1. ทำ inventory ของ Linux server, container และ CI runner ที่ self-host ตรวจ advisory ของ distribution สำหรับปัญหา glibc และ ConfusedTCP แล้ว patch และ restart ตามที่จำเป็น (effort: med) [2][11] สำหรับ managed hosting ให้ตรวจ status หรือประกาศด้าน security ของผู้ให้บริการ (effort: low) [2][11]
+2. หากลูกค้าต้องการใช้ native tool หรือ simulation รุ่นเก่าบนเบราว์เซอร์ ให้อ่านบันทึกการ port Windows 3.1 และลอง Lite XL playground บนอุปกรณ์เป้าหมายก่อนประเมินงาน (effort: low) [15][27]
+3. สุ่มตรวจ Google AI Overviews ของคำค้นแบรนด์ product หลักและแบรนด์ลูกค้า แล้วยืนยันว่า URL ที่อ้างอิงถูกต้อง (effort: low) [31]
 
-## Org applicability — NDF DEV
-ทำเลย:
-- ตรวจ vendor advisory ของปัญหา glibc และ ConfusedTCP แล้ว patch Linux server, container และ CI runner ที่ดูแลเอง ยืนยัน version ที่ได้รับผลกระทบก่อน เพราะข้อความคัดไม่ได้ระบุ Effort: low ถึง med [2][11]
-- หากทีมใช้ 1Password CLI ให้ทบทวนว่าการ approve ให้สิทธิ์อะไรบ้าง และย้าย deploy secret ไปยัง account หรือ vault แยกที่จำกัดสิทธิ์เท่าที่ทำได้ Effort: low [31]
+ข้าม: การนำ verified Wasm compiler มาใช้ตอนนี้ [20], การ rewrite stack ตามบทความเรื่อง layer [9], เบราว์เซอร์ Anansi [24], HTML cheat sheet [26] และ deployhut เว้นแต่ host บน sourcehut pages อยู่แล้ว [30] ข่าววันนี้ไม่มีรายการใดที่ทำให้ต้องดำเนินการเรื่อง framework หรือ build tool
 
-ลองเมื่อมีงานที่เกี่ยวข้อง:
-- ทดสอบ TexFont บนหน้า e-learning หนึ่งหน้าด้วยสูตรจากคอร์สจริง ตรวจข้อความภาษาไทยที่อยู่ร่วมกับสูตร, mobile browser, screen reader และ copy-and-paste Effort: low [24]
-- ใช้เว็บ Melbourne และโครงข่ายไฟฟ้ายุโรปเป็น reference ด้าน interaction สำหรับแผนที่ข้อมูลสดหรือ 3D dashboard Effort: low [3][21]
-- เปิด Lite XL playground และ Windows 3.1 port บนมือถือระดับกลาง เพื่อประเมินเวลาโหลดและการรับ input ก่อนเสนองาน WebAssembly ลักษณะเดียวกัน Effort: low [20][30]
+## สัญญาณที่ต้องจับตา
+- Advisory ของ distribution และ exploit code สาธารณะของ ConfusedTCP ซึ่งมีรายงานว่าโจมตีจากระยะไกลได้และมีอยู่ใน default configuration [11]
+- glibc package ที่ patch แล้วเข้าถึง base image ที่ใช้ deploy เว็บ [2]
+- Wasm runtime กระแสหลักรายใดนำงาน verified compiler ไปใช้หรือตอบรับหรือไม่ [20]
+- รายงานอิสระเพิ่มเติมว่า AI Overviews ลิงก์ไปยัง URL ของ Baidu อย่างผิดคาด [31]
 
-ข้าม:
-- การเปลี่ยน framework หรือ build tool จากรายการวันนี้ เพราะไม่มีรายการใดสนับสนุน
-- HTML cheat sheet [28] และ sourcehut deploy config [33] เว้นแต่มีคนต้องใช้เฉพาะ
-- การตัดสินใจเรื่อง stack จากบทความเรื่องการตัด layer เพียงชิ้นเดียว [14]
-
-## Signals to Watch
-- การออก patch และ version ที่ได้รับผลกระทบของ ConfusedTCP เนื่องจากมีการอ้างว่าโจมตีจากระยะไกลได้บน default configuration [11]
-- update ของ distribution และ container base image สำหรับ bug root ใน glibc [2]
-- 1Password จะตอบรับคำขอให้ authorize CLI ในขอบเขตที่แคบลงหรือไม่ [31]
-- ความครอบคลุม LaTeX, browser support และพฤติกรรมด้าน accessibility ตามเอกสารของ TexFont [24]
-
-## Repos & Tools to Try
+## Repo และเครื่องมือที่น่าลอง
 | repo | source | url |
 |---|---|---|
 | **simeronAI/marlin** — Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s | hackernews | <https://github.com/simeronAI/marlin> |
-| **constantterm/gln** — Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis <a href="https:&#x2F; | hackernews | <https://github.com/constantterm/gln> |
-| **colombo-77/trapman** — Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX So I looked at ARTEX and wa | hackernews | <https://github.com/colombo-77/trapman> |
-| **Kaiyao-Ge/vg-api** — Show HN: VG – A heterogeneous parallel language for CPUs and GPUs Hi HN, I&#x27;m developing a new p | hackernews | <https://github.com/Kaiyao-Ge/vg-api> |
+| **jjba23/anansi** — Anansi: Infinitely extensible web browser, keyboard+mouse-driven, hackable Lisp | hackernews | <https://github.com/jjba23/anansi> |
+| **xorvoid/sectorc** — SectorC: A C Compiler that fits in the 512 byte boot sector | hackernews | <https://github.com/xorvoid/sectorc> |
 
-## Raw Sources
+## แหล่งข้อมูลดิบ
 | platform | author | engagement | url |
 |---|---|---|---|
-| hackernews | acossta | ^1564 c782 | [Unauthorized exfiltration from a testing environment <a href="https:&#x2F;&#x2F;](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) |
-| hackernews | MrFinch | ^806 c327 | [A 26-year-old glibc bug that gives you root without a password](https://wakefield.co/research/glibc-local-privilege-escalation) |
-| hackernews | plurby | ^610 c249 | [Europe's Electricity, Live](https://380kv.eu/) |
-| hackernews | CostasSarantino | ^462 c118 | [Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s](https://github.com/simeronAI/marlin) |
-| hackernews | cainxinth | ^389 c125 | [1700 rave tapes uploaded to the Internet Archive](https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html) |
-| hackernews | chungusman | ^350 c240 | [Why is everyone making the same game?](https://hkattelu.com/blog/why-is-everyone-making-the-same-game/) |
-| hackernews | ex-aws-dude | ^345 c259 | [Ask HN: Best short but information dense books? For example one I came across th](https://news.ycombinator.com/item?id=51109767) |
-| hackernews | eab- | ^302 c207 | [Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis <](https://github.com/constantterm/gln) |
-| hackernews | freelaptops | ^246 c27 | [Small, quirky, needy: building language models from scratch [video]](https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch) |
-| hackernews | giuliomagnifico | ^193 c21 | [Japan engineer behind QR code drew inspiration from Go board games with father](https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c) |
-| hackernews | agusnicco | ^168 c29 | [ConfusedTCP: Linux remote kernel memory corruption on default configuration](https://www.openwall.com/lists/oss-security/2026/12/29/9) |
-| hackernews | layer8 | ^160 c79 | [We have forgotten that privacy is a means, not a goal [video]](https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal) |
-| hackernews | notfried | ^159 c8 | [Happy 17th Birthday to Krebsonsecurity.com](https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/) |
-| hackernews | theanonymousone | ^142 c61 | [The next wave of software innovation will come from removing layers](https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers) |
-| hackernews | long____cat | ^139 c13 | [EWM – Emacs Wayland Manager](https://codeberg.org/ezemtsov/ewm) |
-| hackernews | usdogu | ^127 c45 | [Troomi: “Military-grade security” for kids, zero-grade security in practice](https://pentester.ca/blog/troomi) |
-| hackernews | titusblair | ^98 c14 | [A £6 radar motion sensor that detects people through a closed door](https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/) |
-| hackernews | ykgoon | ^95 c95 | [ChatGPT is not your friend](http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html) |
-| hackernews | BoppreH | ^94 c48 | [String operations are evil](https://boppreh.com/strings) |
-| hackernews | JohnLeitch | ^94 c45 | [Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM This is a port of ](https://john-leitch.github.io/win31.html) |
-| hackernews | imshuhao | ^89 c37 | [Show HN: Melbourne in 3D, with its real trams, trains and buses moving live](https://melb.now/) |
-| hackernews | marklit | ^84 c35 | [5.4M Solar Panels](https://tech.marksblogg.com/american-solar-farms-v3.html) |
-| hackernews | champike | ^74 c8 | [Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX So I lo](https://github.com/colombo-77/trapman) |
-| hackernews | behnamoh | ^68 c11 | [TexFont: A font that typesets LaTeX](https://theblazehen.github.io/texfont/) |
-| hackernews | chantepierre | ^36 c2 | [Building a joyful and extensive font-testing machine](https://lucassifoni.info/blog/building-a-typographic-tester-station-with-elixir/) |
-| hackernews | crowdhailer | ^36 c6 | [Building a Statically Typed Shell](https://crowdhailer.me/2026-12-29/statically-typed-shell/) |
-| hackernews | santiagovela | ^28 c4 | [Scientists turned fish cells into lasers](https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/) |
-| lobsters | andyc | ^23 c6 | [HTML Cheat Sheet](https://syntaxsimplified.com/cheatsheet/HTML/hypertext_markup_language.html) |
-| hackernews | graylien | ^14 c6 | [AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months](https://soullessmusic.com/articles/biggest-ai-artists-december-2026) |
+| hackernews | acossta | ^1717 c855 | [Unauthorized exfiltration from a testing environment <a href="https:&#x2F;&#x2F;](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) |
+| hackernews | MrFinch | ^1261 c559 | [A 26-year-old glibc bug that gives you root without a password](https://wakefield.co/research/glibc-local-privilege-escalation) |
+| hackernews | fireflysentinel | ^919 c382 | [Claude Opus 5.6 silently sabotaged project over its own ethical judgments](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072) |
+| hackernews | plurby | ^833 c384 | [Europe's Electricity, Live](https://380kv.eu/) |
+| hackernews | ex-aws-dude | ^697 c467 | [Ask HN: Best short but information dense books? For example one I came across th](https://news.ycombinator.com/item?id=51109767) |
+| hackernews | amarlearning | ^671 c439 | [Ask HN: Is requiring Full Disk Access for a coding test normal now? I applied fo](https://news.ycombinator.com/item?id=51090202) |
+| hackernews | CostasSarantino | ^567 c143 | [Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s](https://github.com/simeronAI/marlin) |
+| hackernews | giuliomagnifico | ^361 c56 | [Japan engineer behind QR code drew inspiration from Go board games with father](https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c) |
+| hackernews | theanonymousone | ^353 c227 | [The next wave of software innovation will come from removing layers](https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers) |
+| hackernews | notfried | ^329 c28 | [Happy 17th Birthday to Krebsonsecurity.com](https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/) |
+| hackernews | agusnicco | ^267 c46 | [ConfusedTCP: Linux remote kernel memory corruption on default configuration](https://www.openwall.com/lists/oss-security/2026/12/29/9) |
+| hackernews | usdogu | ^252 c83 | [Troomi: “Military-grade security” for kids, zero-grade security in practice](https://pentester.ca/blog/troomi) |
+| hackernews | 882542F3884314B | ^251 c194 | [1700 rave tapes from 1988-1995 uploaded to Internet Archive <a href="https:&#x2F](https://www.reddit.com/r/jungle/comments/1ysho3i/1700_rave_tapes_from_19881995_uploaded_to) |
+| hackernews | layer8 | ^247 c151 | [We have forgotten that privacy is a means, not a goal [video]](https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal) |
+| hackernews | JohnLeitch | ^238 c106 | [Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM This is a port of ](https://john-leitch.github.io/win31.html) |
+| hackernews | BoppreH | ^224 c114 | [String operations are evil](https://boppreh.com/strings) |
+| hackernews | piyh | ^209 c69 | [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) |
+| hackernews | titusblair | ^187 c43 | [A £6 radar motion sensor that detects people through a closed door](https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/) |
+| hackernews | hubraumhugo | ^183 c111 | [Show HN: Websites that closed for the holidays for security reasons](https://www.adriankrebs.ch/blog/holiday-shutdowns/) |
+| hackernews | matt_d | ^136 c46 | [A fast, formally verified, and trustworthy Wasm compiler](https://arxiv.org/abs/2612.42643) |
+| hackernews | mitxela | ^109 c94 | [Why is it so hard to buy things that work? (2022)](https://danluu.com/nothing-works/) |
+| hackernews | 33a | ^99 c51 | [Beating Super Mario Bros. In Under 1 Minute](https://0fps.net/2026/12/30/finding-code-execution-in-world-1-2-of-super-mario-bros/) |
+| hackernews | ferryth | ^73 c14 | [The Usefulness of Useless Knowledge (1939)](https://www.ias.edu/ideas/usefulness-useless-knowledge) |
+| hackernews | jjba23 | ^55 c8 | [Anansi: Infinitely extensible web browser, keyboard+mouse-driven, hackable Lisp](https://github.com/jjba23/anansi) |
+| hackernews | ryan-c | ^32 c11 | [Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color](https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color) |
+| lobsters | andyc | ^26 c7 | [HTML Cheat Sheet](https://syntaxsimplified.com/cheatsheet/HTML/hypertext_markup_language.html) |
 | lobsters | FedericoSchonborn | ^11 c0 | [Lite XL compiled into WebAssembly](https://lite-xl.com/playground/) |
+| hackernews | gidellav | ^10 c2 | [SectorC: A C Compiler that fits in the 512 byte boot sector](https://github.com/xorvoid/sectorc) |
+| hackernews | pombo | ^8 c5 | [Debunking the cats vs. snakes response time myth](https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/) |
+| lobsters | bt | ^6 c1 | [deployhut: Deploy configs for sourcehut pages](https://deployhut.site/) |
